@@ -33,3 +33,5 @@ bin/
 run/
 
 /src/main/resources/data/
+
+run-server/
