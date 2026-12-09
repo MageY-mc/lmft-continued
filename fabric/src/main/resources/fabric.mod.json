@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "id": "lmft",
   "version": "${version}",
-  "name": "Load My F***ing Tags",
-  "description": "Simple mod that makes Tag Loading less of a Pain",
+  "name": "Load My F***ing Tags (Continued)",
+  "description": "Unofficial community continuation for Minecraft 26.x. Prevents broken tag entries from breaking an entire tag.",
   "authors": [
-    "Blodhgarm"
+    "Blodhgarm (Original Author)",
+    "Community Continuation Maintainer"
   ],
   "contact": {
-    "homepage": "",
     "sources": "https://github.com/Dragon-Seeker/LoadMyFuckingTags"
   },
   "license": "CC0-1.0",
@@ -19,6 +19,8 @@
     "lmft-common.mixins.json"
   ],
   "depends": {
-    "minecraft": "~1.21"
+    "fabricloader": ">=0.20.0",
+    "minecraft": ">=26.3",
+    "java": ">=25"
   }
 }

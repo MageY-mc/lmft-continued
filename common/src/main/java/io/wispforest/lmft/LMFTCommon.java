@@ -56,6 +56,10 @@ public class LMFTCommon {
 
         if (path != null) {
             var configFile = new File(path + File.separator + "lmft.json");
+            var parentDir = configFile.getParentFile();
+            if (parentDir != null) {
+                parentDir.mkdirs();
+            }
 
             //Based on builtinServer multi loader implementation
             try {
@@ -93,9 +97,9 @@ public class LMFTCommon {
     }
 
     public static void sendMessage(Player entity){
-        if (!areTagsCooked || disableIngameError || (showToOnlyPrivileged && entity.permissions().hasPermission(Permissions.COMMANDS_MODERATOR))) return;
+        if (!areTagsCooked || disableIngameError || (showToOnlyPrivileged && !entity.permissions().hasPermission(Permissions.COMMANDS_MODERATOR))) return;
 
-        entity.displayClientMessage(
+        entity.sendSystemMessage(
             Component.empty()
                 .append(
                     Component.literal(PREFIX)
@@ -104,9 +108,8 @@ public class LMFTCommon {
                 ).append(
                     Component.translatableWithFallback("lmft.cooked_tags_link_message", cookedTagsLinkMessage)
                         .withStyle(ChatFormatting.AQUA)
-                        .withStyle(style -> style.withClickEvent(new ClickEvent.OpenUrl(URI.create("https://github.com/Dragon-Seeker/LoadMyFingTags/blob/3961e898550c4d996199bea0fa408a61e87e8dba/info.md"))))
-                ),
-            false
+                        .withStyle(style -> style.withClickEvent(new ClickEvent.OpenUrl(URI.create("https://github.com/Dragon-Seeker/LoadMyFuckingTags/blob/1.21.x/info.md"))))
+                )
         );
     }
 

@@ -1,54 +1,33 @@
 plugins {
-	id "architectury-plugin" version "3.4-SNAPSHOT"
-	id "dev.architectury.loom" version "1.13-SNAPSHOT" apply false
-}
-
-architectury {
-	minecraft = rootProject.minecraft_version
+    id 'net.fabricmc.fabric-loom' version '1.19.7' apply false
+    id 'net.neoforged.moddev' version '2.0.149' apply false
 }
 
 subprojects {
-	apply plugin: "dev.architectury.loom"
+    apply plugin: 'java-library'
 
-	repositories {
-		maven {
-			name = 'ParchmentMC'
-			url = 'https://maven.parchmentmc.org'
-		}
-	}
+    version = rootProject.mod_version
+    group = rootProject.maven_group
 
-	loom {
-		silentMojangMappingsLicense()
-	}
+    base {
+        archivesName.set("${rootProject.archives_base_name}-${project.name}")
+    }
 
-	dependencies {
-		minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
-		mappings loom.layered() {
-			officialMojangMappings()
-			parchment("org.parchmentmc.data:parchment-1.21.9:2025.10.05@zip")
-		}
-	}
-}
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(25)
+        }
+        withSourcesJar()
+    }
 
-allprojects {
-	apply plugin: "java"
-	apply plugin: "architectury-plugin"
-	apply plugin: "maven-publish"
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release.set(25)
+    }
 
-	base {
-		archivesName.set(rootProject.archives_base_name)
-	}
-	version = rootProject.mod_version
-	group = rootProject.maven_group
-
-	repositories {}
-
-	tasks.withType(JavaCompile) {
-		options.encoding = "UTF-8"
-		options.release = 21
-	}
-
-	java {
-		withSourcesJar()
-	}
+    tasks.withType(Jar).configureEach {
+        from(rootProject.file('LICENSE')) {
+            rename { "${it}_${rootProject.archives_base_name}" }
+        }
+    }
 }
